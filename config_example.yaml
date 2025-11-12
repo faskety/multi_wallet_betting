@@ -1,0 +1,72 @@
+# Polymarket多钱包协同下注系统 - 配置示例
+# ⚠️ 重要：复制此文件为 config.yaml 并填入真实配置
+# ⚠️ 不要将 config.yaml 提交到git仓库！
+
+# Polymarket平台配置
+polymarket:
+  host: "https://clob.polymarket.com"  # Polymarket CLOB API地址
+  chain_id: 137  # 137=Polygon主网, 80002=Amoy测试网
+
+# 钱包配置
+# 方式1: 使用助记词（推荐用于测试）
+wallet:
+  # 助记词配置（二选一）
+  mnemonic:
+    enabled: false  # 是否启用助记词
+    phrase: ""  # 12个单词的助记词，留空则需要通过代码设置
+    derive_count: 5  # 从助记词派生的钱包数量
+    start_index: 0  # 起始派生索引
+  
+  # 私钥列表配置（二选一）
+  private_keys:
+    enabled: false  # 是否启用私钥列表
+    keys: []  # 私钥列表，留空则需要通过代码设置
+    # 示例（请勿使用）：
+    # keys:
+    #   - "0x1234567890abcdef..."
+    #   - "0xabcdef1234567890..."
+  
+  # API凭证配置（用于L2认证，每个钱包都需要）
+  # 如果所有钱包使用相同的API凭证
+  default_api_credentials:
+    enabled: false  # 是否启用默认API凭证
+    api_key: ""
+    api_secret: ""
+    api_passphrase: ""
+  
+  # 为特定钱包配置不同的API凭证（可选）
+  wallet_specific_credentials: []
+    # 示例：
+    # - address: "0x1234..."
+    #   api_key: "key1"
+    #   api_secret: "secret1"
+    #   api_passphrase: "pass1"
+
+# 订单配置
+order:
+  default_expiration: 0  # 订单过期时间（0表示不过期）
+  default_fee_rate_bps: 0  # 默认费率（基点）
+  min_order_size: 0.1  # 最小订单大小
+  max_slippage: 0.05  # 最大滑点（5%）
+
+# 执行配置
+execution:
+  max_retries: 3  # 订单执行最大重试次数
+  retry_delay: 1.0  # 重试延迟（秒）
+  batch_size: 5  # 批量执行大小
+  concurrent_limit: 10  # 最大并发数
+  order_interval: 0.5  # 订单间隔（秒）
+
+# 策略配置
+strategy:
+  enable_random_allocation: true  # 启用随机金额分配
+  min_wallet_allocation: 0.0  # 每个钱包最小分配金额
+  price_randomization: 0.0  # 价格随机化范围
+  size_randomization: 0.1  # 数量随机化范围（10%）
+
+# 日志配置
+logging:
+  level: "INFO"  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  console_output: true  # 是否输出到控制台
+  file_output: true  # 是否输出到文件
+  log_dir: "logs"  # 日志文件目录

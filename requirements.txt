@@ -1,0 +1,20 @@
+# Polymarket多钱包协同下注系统 - 依赖包
+
+# 以太坊账户管理
+eth-account==0.13.0
+
+# YAML配置文件解析
+pyyaml>=6.0
+
+# Polymarket官方SDK（需要手动安装）
+# 请确保py-clob-client在正确路径
+# git clone https://github.com/Polymarket/py-clob-client.git
+
+# py-clob-client的依赖（版本与py-clob-client保持一致）
+requests>=2.28.0
+eth-utils==4.1.1
+poly_eip712_structs==0.0.1
+py_order_utils==0.3.2
+py-builder-signing-sdk==0.0.2
+python-dotenv>=0.19.0
+websockets>=12.0

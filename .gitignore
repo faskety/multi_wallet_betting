@@ -1,0 +1,155 @@
+# Polymarket多钱包协同下注系统 - Git忽略文件
+
+# ============================
+# 敏感配置文件（绝对不能提交）
+# ============================
+config.yaml
+config*.yaml
+!config_example.yaml
+
+# 私钥和助记词文件
+*.key
+*.pem
+*.mnemonic
+wallets.json
+credentials.json
+
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+# ============================
+# 日志文件
+# ============================
+logs/
+*.log
+*.log.*
+
+# ============================
+# Python相关
+# ============================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Virtual environments
+.env/
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ============================
+# IDE相关
+# ============================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ============================
+# 操作系统相关
+# ============================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ============================
+# 测试和临时文件
+# ============================
+test_config.yaml
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~.nib
+
+# ============================
+# 数据文件（如果有交易记录）
+# ============================
+data/
+trades/
+orders/
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================
+# 备份文件
+# ============================
+*.backup
+backup/
